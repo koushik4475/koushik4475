@@ -13,10 +13,6 @@
   <a href="mailto:koushik4475@gmail.com"><img src="./assets/social-email.svg" height="44" alt="Email" /></a>
 </p>
 
-<a href="https://github.com/koushik4475">
-  <img src="https://komarev.com/ghpvc/?username=koushik4475&style=flat-square&color=39d353&label=PROFILE+VIEWS&base=5515" alt="Profile views" />
-</a>
-
 </div>
 
 ---
@@ -32,8 +28,7 @@
 </p>
 
 <p align="center">
-  <strong>-----------------------------------------</strong><br/>
-  Building practical product features and dependable software.
+  <em>Building practical product features and dependable software.</em>
 </p>
 
 I enjoy turning rough ideas into tools people actually use, working across mobile, web, and developer tooling.
