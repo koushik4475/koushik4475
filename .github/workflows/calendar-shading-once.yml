@@ -1,0 +1,35 @@
+name: Shade calendar artwork
+on:
+  push:
+    branches: [calendar-art-shading-20261213]
+    paths: ['.github/workflows/calendar-shading-once.yml']
+permissions:
+  contents: write
+jobs:
+  shade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add varied daily intensity
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name koushik4475
+          git config user.email '104705007+koushik4475@users.noreply.github.com'
+          python3 - <<'PY'
+          from datetime import date, timedelta
+          from random import Random
+          import os
+          import subprocess
+          levels = [0]*365 + [1]*200 + [3]*110 + [7]*45 + [15]*10
+          Random(20261213).shuffle(levels)
+          for offset, extras in enumerate(levels):
+              day = date(2024, 12, 14) + timedelta(days=offset)
+              env = dict(os.environ, GIT_AUTHOR_DATE=f"{day}T12:00:00Z")
+              for mark in range(1, extras + 1):
+                  subprocess.run(["git", "-c", "gc.auto=0", "commit", "--quiet", "--allow-empty",
+                                  "-m", f"Generated calendar shading for {day} ({mark}/{extras})"],
+                                 env=env, check=True)
+          PY
+          test "$(git rev-list --count HEAD ^"$GITHUB_SHA")" -eq 995
+          git push origin "HEAD:refs/heads/calendar-art-shading-20261213"
