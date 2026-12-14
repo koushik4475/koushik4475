@@ -1,0 +1,43 @@
+name: Strengthen 2026 calendar contrast
+on:
+  push:
+    branches: [calendar-art-2026-contrast-v2]
+    paths: ['.github/workflows/calendar-2026-contrast-once.yml']
+permissions:
+  contents: write
+jobs:
+  shade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add randomized 2026 intensity
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name koushik4475
+          git config user.email '104705007+koushik4475@users.noreply.github.com'
+          python3 - <<'PY'
+          from datetime import date, timedelta
+          from random import Random
+          import os
+          import subprocess
+
+          # 348 days: Jan 1 through Dec 14, 2026.
+          # Some days stay at their existing intensity while selected days receive
+          # progressively stronger levels for visible contrast.
+          levels = [0] * 120 + [3] * 80 + [8] * 60 + [20] * 45 + [40] * 28 + [75] * 12 + [120] * 3
+          Random(44752026).shuffle(levels)
+
+          for offset, extras in enumerate(levels):
+              day = date(2026, 1, 1) + timedelta(days=offset)
+              env = dict(os.environ, GIT_AUTHOR_DATE=f"{day}T12:00:00Z")
+              for mark in range(1, extras + 1):
+                  subprocess.run(
+                      ["git", "-c", "gc.auto=0", "commit", "--quiet", "--allow-empty",
+                       "-m", f"Generated 2026 calendar contrast for {day} ({mark}/{extras})"],
+                      env=env,
+                      check=True,
+                  )
+          PY
+          test "$(git rev-list --count HEAD ^"$GITHUB_SHA")" -eq 4000
+          git push origin "HEAD:refs/heads/calendar-art-2026-contrast-v2"
