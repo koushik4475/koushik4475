@@ -3,7 +3,7 @@ name: Refresh GitHub profile cards
 on:
   workflow_dispatch:
   schedule:
-    - cron: "13 0 * * *"
+    - cron: "13 */6 * * *"
   push:
     branches:
       - main
@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: profile-cards
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate:
