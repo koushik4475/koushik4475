@@ -1,0 +1,64 @@
+name: One-time profile asset refresh
+on:
+  push:
+    branches: [refresh-profile-assets-20261214]
+    paths: ['.github/workflows/profile-refresh-once.yml']
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: seijikohara/profile-cards-action@38ef607e10ff675448299c42932d2fda7ae1129c
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          username: koushik4475
+          cards: overview,contributions,languages
+          layout: split
+          output-dir: assets
+          themes: light,dark
+          palette: green
+          language-limit: 8
+          badges: |
+            Dart
+            Flutter
+            TypeScript
+            JavaScript
+            React
+            Python
+            SQLite
+            MySQL
+            Vite
+            Vitest
+            Playwright
+            Docker
+            Git
+            GitHub Actions
+            Riverpod
+            Drift
+            IndexedDB
+          commit: true
+          commit-message: "chore(profile): refresh current activity cards [skip ci]"
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: koushik4475
+          outputs: |
+            dist/github-snake.svg?color_snake=%232ea043&color_dots=%23ebedf0,%23ccffd8,%239be9a8,%2339d353,%232ea043
+            dist/github-snake-dark.svg?color_snake=%2339d353&color_dots=%230d1117,%230e4429,%23006d32,%2326a641,%2339d353
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
